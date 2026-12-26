@@ -79,10 +79,13 @@ list there and re-run the script, so the next sync reproduces it.
 
 Codex reads a different switch, `policy.allow_implicit_invocation` in each
 skill's `agents/openai.yaml`, so the same script rewrites that value to match
-the Claude state. Since 2026-11-19 this means `ask-matt` and `handoff`
-carry `allow_implicit_invocation: true` here, while upstream ships `false`.
+the Claude state. Since 2026-11-19 this means `handoff` carries
+`allow_implicit_invocation: true` here, while upstream ships `false`.
 Since 2026-11-20 `research` goes the other way (`FORCE_FLAGGED`): its SKILL.md
 carries the flag and its `openai.yaml` says `false`, while upstream ships both open.
+Since 2026-12-26 `domain-modeling` and `wizard` do the same. `ask-matt` joined
+`FORCE_FLAGGED` that day too, but upstream already ships it user-only, so its two
+lines are back to upstream's and stop being a conflict site.
 Expect the same conflict on those lines at sync time; resolve it the same way,
 by re-running the script.
 
